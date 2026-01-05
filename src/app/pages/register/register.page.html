@@ -1,0 +1,71 @@
+<ion-content [fullscreen]="true" class="register-page">
+    <div class="background-gradient"></div>
+
+    <div class="register-container">
+        <div class="header-nav">
+            <button class="back-btn" (click)="goBack()">
+                <ion-icon name="arrow-back"></ion-icon>
+            </button>
+            <h1 class="page-title">Register</h1>
+            <div class="spacer"></div>
+        </div>
+
+        <div class="shield-section">
+            <div class="shield-glow">
+                <div class="shield-inner">
+                    <ion-icon name="shield-checkmark" class="shield-icon"></ion-icon>
+                </div>
+            </div>
+            <h2 class="hero-title">Secure Your Vault</h2>
+            <p class="hero-subtitle">Create a master PIN to encrypt your data locally on this device.</p>
+        </div>
+
+        <div class="form-container">
+            <div class="form-card">
+                <div class="input-group">
+                    <label class="input-label">Set Master PIN</label>
+                    <div class="input-wrapper">
+                        <input type="password" placeholder="••••••" [(ngModel)]="pin">
+                        <ion-icon name="lock-closed" class="input-icon"></ion-icon>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Confirm PIN</label>
+                    <div class="input-wrapper">
+                        <input type="password" placeholder="••••••" [(ngModel)]="confirmPin">
+                        <ion-icon name="checkmark-circle" class="input-icon"></ion-icon>
+                    </div>
+                </div>
+
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <div class="toggle-icon-bg">
+                            <ion-icon name="happy-outline"></ion-icon>
+                        </div>
+                        <div class="toggle-text">
+                            <span class="toggle-title">Enable Face ID</span>
+                            <span class="toggle-subtitle">Quick access to vault</span>
+                        </div>
+                    </div>
+                    <ion-toggle color="primary" [(ngModel)]="enableFaceId"></ion-toggle>
+                </div>
+
+                <button class="action-btn" (click)="createVault()">
+                    Create Vault
+                </button>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <p>Already have a vault? <a (click)="goToLogin()">Login here</a></p>
+        </div>
+
+        <div class="safety-badge">
+            <div class="badge-content">
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
+                <span>END-TO-END ENCRYPTED</span>
+            </div>
+        </div>
+    </div>
+</ion-content>

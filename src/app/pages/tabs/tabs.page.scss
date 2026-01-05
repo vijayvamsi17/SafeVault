@@ -1,0 +1,31 @@
+.custom-tab-bar {
+    --background: #0a0e17;
+    --border-color: rgba(255, 255, 255, 0.05);
+    background: #0a0e17;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    height: calc(65px + var(--ion-safe-area-bottom));
+    padding-bottom: var(--ion-safe-area-bottom);
+    contain: none;
+
+    ion-tab-button {
+        --color: rgba(255, 255, 255, 0.4);
+        --color-selected: #4a80f0;
+        background: transparent;
+
+        ion-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        ion-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        &.tab-selected {
+            ion-icon {
+                filter: drop-shadow(0 0 8px rgba(74, 128, 240, 0.4));
+            }
+        }
+    }
+}

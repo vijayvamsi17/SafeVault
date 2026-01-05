@@ -1,0 +1,94 @@
+<ion-content [fullscreen]="true" class="settings-page">
+    <div class="background-gradient"></div>
+
+    <div class="header-nav">
+        <h1 class="page-title">Settings</h1>
+    </div>
+
+    <div class="settings-container">
+
+        <!-- SECURITY SECTION -->
+        <div class="section-group">
+            <h2 class="section-label">SECURITY</h2>
+            <div class="settings-card">
+                <div class="setting-item" (click)="changePassword()">
+                    <div class="icon-box blue">
+                        <ion-icon name="lock-closed"></ion-icon>
+                    </div>
+                    <div class="setting-info">
+                        <span class="label">Change Password</span>
+                        <span class="sub-label">Last updated 30 days ago</span>
+                    </div>
+                    <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+                </div>
+
+                <div class="item-divider"></div>
+
+                <div class="setting-item no-chevron">
+                    <div class="icon-box purple">
+                        <ion-icon name="finger-print"></ion-icon>
+                    </div>
+                    <div class="setting-info">
+                        <span class="label">Biometric Unlock</span>
+                        <span class="sub-label">Use Biometrics to access vault</span>
+                    </div>
+                    <ion-toggle [checked]="faceIdEnabled" (ionChange)="toggleFaceId($event)"></ion-toggle>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATA MANAGEMENT SECTION -->
+        <div class="section-group">
+            <h2 class="section-label">DATA MANAGEMENT</h2>
+            <div class="settings-card">
+                <div class="setting-item" (click)="backupVault()">
+                    <div class="icon-box green">
+                        <ion-icon name="cloud-upload"></ion-icon>
+                    </div>
+                    <div class="setting-info">
+                        <span class="label">Backup Vault</span>
+                        <span class="sub-label">Recommended weekly</span>
+                    </div>
+                    <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+                </div>
+
+                <div class="item-divider"></div>
+
+                <div class="setting-item" (click)="syncDevices()">
+                    <div class="icon-box blue-alt">
+                        <ion-icon name="sync"></ion-icon>
+                    </div>
+                    <div class="setting-info">
+                        <span class="label">Sync Devices</span>
+                    </div>
+                    <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+                </div>
+            </div>
+        </div>
+
+        <!-- DANGER ZONE SECTION -->
+        <div class="section-group">
+            <h2 class="section-label danger">DANGER ZONE</h2>
+            <div class="settings-card danger-card">
+                <div class="setting-item" (click)="confirmDeleteVault()">
+                    <div class="icon-box red">
+                        <ion-icon name="trash"></ion-icon>
+                    </div>
+                    <div class="setting-info">
+                        <span class="label">Delete Vault</span>
+                    </div>
+                    <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-info">
+            <p>Safe Vault {{ appVersion }} (Build {{ buildNumber }})</p>
+        </div>
+
+        <div class="logout-container">
+            <button class="logout-btn" (click)="logout()">Logout</button>
+        </div>
+
+    </div>
+</ion-content>

@@ -1,0 +1,211 @@
+.settings-page {
+    --background: #0a0e17;
+    font-family: 'Inter', sans-serif;
+
+    .background-gradient {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 50% -20%, #1a2333 0%, #0a0e17 100%);
+        z-index: -1;
+    }
+
+    .header-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: calc(15px + var(--ion-safe-area-top)) 20px 15px;
+        position: sticky;
+        top: 0;
+        background: rgba(10, 14, 23, 0.8);
+        backdrop-filter: blur(20px);
+        z-index: 100;
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            transition: all 0.2s ease;
+
+            &:active {
+                background: rgba(255, 255, 255, 0.1);
+                transform: scale(0.95);
+            }
+        }
+
+        .page-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+    }
+
+    .settings-container {
+        padding: 20px;
+        padding-bottom: calc(100px + var(--ion-safe-area-bottom));
+
+        .section-group {
+            margin-bottom: 30px;
+
+            .section-label {
+                font-size: 12px;
+                font-weight: 800;
+                color: rgba(255, 255, 255, 0.4);
+                letter-spacing: 1px;
+                margin-bottom: 12px;
+                padding-left: 5px;
+
+                &.danger {
+                    color: #ff4d4d;
+                }
+            }
+
+            .settings-card {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                border-radius: 20px;
+                overflow: hidden;
+
+                &.danger-card {
+                    background: rgba(255, 77, 77, 0.03);
+                    border: 1px solid rgba(255, 77, 77, 0.1);
+                }
+            }
+
+            .setting-item {
+                display: flex;
+                align-items: center;
+                padding: 16px;
+                transition: all 0.2s ease;
+
+                &:active:not(.no-chevron) {
+                    background: rgba(255, 255, 255, 0.05);
+                }
+
+                .icon-box {
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 20px;
+                    margin-right: 15px;
+
+                    &.blue {
+                        background: rgba(74, 128, 240, 0.15);
+                        color: #4a80f0;
+                        box-shadow: 0 0 15px rgba(74, 128, 240, 0.1);
+                    }
+
+                    &.purple {
+                        background: rgba(162, 89, 255, 0.15);
+                        color: #a259ff;
+                        box-shadow: 0 0 15px rgba(162, 89, 255, 0.1);
+                    }
+
+                    &.green {
+                        background: rgba(0, 212, 122, 0.15);
+                        color: #00d47a;
+                        box-shadow: 0 0 15px rgba(0, 212, 122, 0.1);
+                    }
+
+                    &.blue-alt {
+                        background: rgba(43, 85, 169, 0.15);
+                        color: #4a80f0;
+                    }
+
+                    &.red {
+                        background: rgba(255, 77, 77, 0.15);
+                        color: #ff4d4d;
+                        box-shadow: 0 0 15px rgba(255, 77, 77, 0.1);
+                    }
+                }
+
+                .setting-info {
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+
+                    .label {
+                        color: white;
+                        font-size: 15px;
+                        font-weight: 600;
+                    }
+
+                    .sub-label {
+                        color: rgba(255, 255, 255, 0.4);
+                        font-size: 12px;
+                        margin-top: 2px;
+                    }
+                }
+
+                .chevron {
+                    color: rgba(255, 255, 255, 0.2);
+                    font-size: 18px;
+                }
+
+                ion-toggle {
+                    --background: rgba(255, 255, 255, 0.1);
+                    --background-checked: #4a80f0;
+                    --handle-background: white;
+                    --handle-background-checked: white;
+                    padding: 0;
+                    height: 24px;
+                    width: 44px;
+                }
+            }
+
+            .item-divider {
+                height: 1px;
+                background: rgba(255, 255, 255, 0.05);
+                margin: 0 16px;
+                margin-left: 73px;
+            }
+        }
+
+        .app-info {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 30px;
+
+            p {
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.3);
+                font-weight: 500;
+            }
+        }
+
+        .logout-container {
+            padding: 0 10px;
+
+            .logout-btn {
+                width: 100%;
+                background: rgba(255, 77, 77, 0.1);
+                border: 1px solid rgba(255, 77, 77, 0.2);
+                color: #ff4d4d;
+                padding: 16px;
+                border-radius: 16px;
+                font-size: 15px;
+                font-weight: 700;
+                transition: all 0.2s ease;
+
+                &:active {
+                    background: rgba(255, 77, 77, 0.15);
+                    transform: scale(0.98);
+                }
+            }
+        }
+    }
+}

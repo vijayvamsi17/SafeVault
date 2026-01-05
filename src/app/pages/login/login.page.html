@@ -1,0 +1,59 @@
+<ion-content [fullscreen]="true" class="login-page">
+  <div class="background-gradient"></div>
+
+  <div class="login-container">
+    <div class="header-section">
+      <div class="logo-container">
+        <div class="logo-inner">
+          <ion-icon name="lock-closed" class="lock-icon"></ion-icon>
+        </div>
+      </div>
+      <div class="brand-name">SAFE VAULT</div>
+      <h1 class="welcome-text">Welcome Back</h1>
+      <p class="subtitle">Enter your secure PIN</p>
+    </div>
+
+    <div class="pin-display-container">
+      <div class="pin-display-box">
+        <div class="pin-display">
+          <div *ngFor="let i of pinDots" class="dot" [class.filled]="pin.length > i"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keypad-container">
+      <div class="keypad-grid">
+        <div class="keypad-row">
+          <button class="key-btn" (click)="append('1')">1</button>
+          <button class="key-btn" (click)="append('2')">2</button>
+          <button class="key-btn" (click)="append('3')">3</button>
+        </div>
+        <div class="keypad-row">
+          <button class="key-btn" (click)="append('4')">4</button>
+          <button class="key-btn" (click)="append('5')">5</button>
+          <button class="key-btn" (click)="append('6')">6</button>
+        </div>
+        <div class="keypad-row">
+          <button class="key-btn" (click)="append('7')">7</button>
+          <button class="key-btn" (click)="append('8')">8</button>
+          <button class="key-btn" (click)="append('9')">9</button>
+        </div>
+        <div class="keypad-row">
+          <button class="key-btn icon-btn bio-btn" (click)="loginWithBiometrics()">
+            <ion-icon name="happy-outline"></ion-icon>
+          </button>
+          <button class="key-btn" (click)="append('0')">0</button>
+          <button class="key-btn icon-btn" (click)="delete()">
+            <ion-icon name="backspace"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-section">
+      <button class="register-pill-btn" (click)="goToRegister()">
+        New User? <span class="highlight">Register here</span>
+      </button>
+    </div>
+  </div>
+</ion-content>

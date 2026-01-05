@@ -1,0 +1,59 @@
+<ion-content [fullscreen]="true" class="dashboard-page">
+    <div class="background-gradient"></div>
+
+    <div class="dashboard-container">
+        <div class="header-section">
+            <div class="user-profile">
+                <div class="avatar-box">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+                </div>
+                <div class="title-group">
+                    <h1 class="vault-title">My Vault</h1>
+                    <div class="security-status">
+                        <ion-icon name="shield-checkmark" class="secure-icon"></ion-icon>
+                        <span>Secure</span>
+                    </div>
+                </div>
+            </div>
+            <button class="logout-btn" (click)="logout()">
+                <ion-icon name="log-out-outline"></ion-icon>
+            </button>
+        </div>
+
+        <div class="search-section">
+            <div class="search-bar">
+                <ion-icon name="search-outline" class="search-icon"></ion-icon>
+                <input type="text" placeholder="Search logins, cards..." [(ngModel)]="searchQuery"
+                    (ngModelChange)="onSearchChange()">
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-scroll">
+                <button *ngFor="let filter of filters" class="filter-chip" [class.active]="selectedFilter === filter"
+                    (click)="setFilter(filter)">
+                    {{ filter }}
+                </button>
+            </div>
+        </div>
+
+        <div class="vault-list-section">
+            <div *ngFor="let item of filteredItems" class="vault-card" (click)="viewDetails(item.id)">
+                <div class="item-icon-container">
+                    <ion-icon [name]="getIconForType(item.type)" class="item-icon"></ion-icon>
+                </div>
+                <div class="item-details">
+                    <h2 class="item-title">{{ item.title }}</h2>
+                    <p class="item-subtitle">{{ item.username || item.details }}</p>
+                </div>
+                <button class="action-btn" (click)="$event.stopPropagation(); copyToClipboard(item.username)">
+                    <ion-icon name="copy-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <ion-button class="add-fab-btn" (click)="addCredential()">
+        <ion-icon name="add"></ion-icon>
+    </ion-button>
+</ion-content>
